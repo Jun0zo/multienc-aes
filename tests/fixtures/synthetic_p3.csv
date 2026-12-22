@@ -1,0 +1,51 @@
+ID,text,total_score,prompt,content,prompt_adherence,language,narrativity
+SYN-P3-001,The rain had just stopped. I found a notebook with a map inside.,0,3,0,0,0,0
+SYN-P3-002,The rain had just stopped. A sparrow landed on the rim of my cup.,1,3,1,2,0,2
+SYN-P3-003,The rain had just stopped. Someone had drawn a blue arrow in chalk.,2,3,0,2,0,0
+SYN-P3-004,The rain had just stopped. A paper boat floated past my shoes.,3,3,3,0,2,2
+SYN-P3-005,The rain had just stopped. Three empty chairs stood in a circle.,0,3,0,1,2,3
+SYN-P3-006,The rain had just stopped. A yellow kite hung from a low branch.,1,3,2,0,0,3
+SYN-P3-007,The rain had just stopped. I heard a tune that my brother used to play.,2,3,0,3,0,0
+SYN-P3-008,The rain had just stopped. There was a tiny door in the old tree.,3,3,3,1,2,3
+SYN-P3-009,The rain had just stopped. A red mitten lay on the bench.,0,3,2,2,0,0
+SYN-P3-010,The rain had just stopped. I spotted a snail crossing the path.,1,3,0,2,0,0
+SYN-P3-011,I was early for the school bus. I found a notebook with a map inside.,1,3,1,3,3,3
+SYN-P3-012,I was early for the school bus. A sparrow landed on the rim of my cup.,2,3,1,3,3,3
+SYN-P3-013,I was early for the school bus. Someone had drawn a blue arrow in chalk.,3,3,1,2,2,3
+SYN-P3-014,I was early for the school bus. A paper boat floated past my shoes.,0,3,1,3,2,0
+SYN-P3-015,I was early for the school bus. Three empty chairs stood in a circle.,1,3,2,3,1,0
+SYN-P3-016,I was early for the school bus. A yellow kite hung from a low branch.,2,3,3,1,0,0
+SYN-P3-017,I was early for the school bus. I heard a tune that my brother used to play.,3,3,1,3,1,1
+SYN-P3-018,I was early for the school bus. There was a tiny door in the old tree.,0,3,1,2,2,3
+SYN-P3-019,I was early for the school bus. A red mitten lay on the bench.,1,3,0,3,3,3
+SYN-P3-020,I was early for the school bus. I spotted a snail crossing the path.,2,3,1,0,3,1
+SYN-P3-021,We took a different way home. I found a notebook with a map inside.,2,3,3,1,1,0
+SYN-P3-022,We took a different way home. A sparrow landed on the rim of my cup.,3,3,3,0,2,2
+SYN-P3-023,We took a different way home. Someone had drawn a blue arrow in chalk.,0,3,1,1,0,0
+SYN-P3-024,We took a different way home. A paper boat floated past my shoes.,1,3,0,3,2,0
+SYN-P3-025,We took a different way home. Three empty chairs stood in a circle.,2,3,1,2,0,2
+SYN-P3-026,We took a different way home. A yellow kite hung from a low branch.,3,3,0,2,0,1
+SYN-P3-027,We took a different way home. I heard a tune that my brother used to play.,0,3,2,1,0,3
+SYN-P3-028,We took a different way home. There was a tiny door in the old tree.,1,3,3,2,0,3
+SYN-P3-029,We took a different way home. A red mitten lay on the bench.,2,3,0,2,3,0
+SYN-P3-030,We took a different way home. I spotted a snail crossing the path.,3,3,2,1,1,1
+SYN-P3-031,I went outside to sketch the park. I found a notebook with a map inside.,3,3,1,1,1,2
+SYN-P3-032,I went outside to sketch the park. A sparrow landed on the rim of my cup.,0,3,2,3,3,1
+SYN-P3-033,I went outside to sketch the park. Someone had drawn a blue arrow in chalk.,1,3,1,2,1,2
+SYN-P3-034,I went outside to sketch the park. A paper boat floated past my shoes.,2,3,1,0,2,3
+SYN-P3-035,I went outside to sketch the park. Three empty chairs stood in a circle.,3,3,3,1,3,1
+SYN-P3-036,I went outside to sketch the park. A yellow kite hung from a low branch.,0,3,0,2,1,0
+SYN-P3-037,I went outside to sketch the park. I heard a tune that my brother used to play.,1,3,0,2,1,1
+SYN-P3-038,I went outside to sketch the park. There was a tiny door in the old tree.,2,3,3,2,1,0
+SYN-P3-039,I went outside to sketch the park. A red mitten lay on the bench.,3,3,1,2,1,2
+SYN-P3-040,I went outside to sketch the park. I spotted a snail crossing the path.,0,3,2,0,0,3
+SYN-P3-041,The sun was setting behind the library. I found a notebook with a map inside.,0,3,0,0,2,2
+SYN-P3-042,The sun was setting behind the library. A sparrow landed on the rim of my cup.,1,3,0,3,1,3
+SYN-P3-043,The sun was setting behind the library. Someone had drawn a blue arrow in chalk.,2,3,0,1,3,0
+SYN-P3-044,The sun was setting behind the library. A paper boat floated past my shoes.,3,3,2,2,2,0
+SYN-P3-045,The sun was setting behind the library. Three empty chairs stood in a circle.,0,3,0,1,2,0
+SYN-P3-046,The sun was setting behind the library. A yellow kite hung from a low branch.,1,3,2,0,1,0
+SYN-P3-047,The sun was setting behind the library. I heard a tune that my brother used to play.,2,3,0,2,1,1
+SYN-P3-048,The sun was setting behind the library. There was a tiny door in the old tree.,3,3,3,0,0,2
+SYN-P3-049,The sun was setting behind the library. A red mitten lay on the bench.,0,3,0,0,3,2
+SYN-P3-050,The sun was setting behind the library. I spotted a snail crossing the path.,1,3,3,1,1,3

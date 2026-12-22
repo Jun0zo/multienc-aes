@@ -1,0 +1,18 @@
+{
+  "split_seed": 42,
+  "model_seed": 42,
+  "encoder_epochs": 1,
+  "encoder_batch_size": 8,
+  "encoder_lr": 0.00001,
+  "accumulation_steps": 2,
+  "encoder_seed": 42,
+  "scorer_epochs": 2,
+  "scorer_batch_size": 8,
+  "scorer_lr": 0.001,
+  "patience": 2,
+  "hidden_sizes": [16, 8, 4, 8],
+  "dropout": 0.2,
+  "lambda1": 5.0,
+  "lambda2": 10.0,
+  "contrastive_weight": 0.5
+}
