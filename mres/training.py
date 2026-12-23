@@ -7,7 +7,7 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
 from .data import score_range
-from .encoders import set_seed
+from .experiment import set_seed
 from .loss import ScorePrototypes
 from .metrics import qwk, report
 from .model import EssayScorer

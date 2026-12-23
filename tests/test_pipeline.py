@@ -4,8 +4,9 @@ import pandas as pd
 import pytest
 import torch
 
-from mres.__main__ import CONFIGS, main
+from mres.__main__ import main
 from mres.demo import EXAMPLES, create
+from mres.experiment import CONFIGS
 
 
 @pytest.mark.parametrize("longformer", [False, True])

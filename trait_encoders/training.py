@@ -7,13 +7,9 @@ import torch
 from torch.utils.data import DataLoader
 from transformers import AutoConfig, AutoModelForSequenceClassification, AutoTokenizer
 
-from .data import score_range
-from .metrics import qwk
-
-
-def set_seed(seed):
-    torch.manual_seed(seed)
-    np.random.seed(seed)
+from mres.data import score_range
+from mres.experiment import set_seed, write_json
+from mres.metrics import qwk
 
 
 def derive_target_seed(base_seed, label_name):
@@ -120,26 +116,27 @@ def fit_trait(
     return torch.cat(vectors), selected
 
 
-def encode(df, fold, groups, dataset, backbone, max_length, cfg, device, seed, root):
-    tokenizer = AutoTokenizer.from_pretrained(backbone, use_fast=True)
-    if max_length > tokenizer.model_max_length:
+def train_encoders(df, fold, traits, args, cfg, root):
+    """Train the requested classifiers on one fold and return frozen vectors."""
+    tokenizer = AutoTokenizer.from_pretrained(args.backbone, use_fast=True)
+    if args.max_length > tokenizer.model_max_length:
         raise ValueError("Requested max length exceeds the tokenizer limit")
     vectors = {}
     selections = {}
-    for group in groups:
-        for trait in group:
-            print(f"Training {trait}", flush=True)
-            vectors[trait], selections[trait] = fit_trait(
-                df,
-                fold,
-                trait,
-                dataset,
-                backbone,
-                tokenizer,
-                max_length,
-                cfg,
-                device,
-                seed,
-                root / f"{trait}.pt",
-            )
-    return vectors, selections
+    for trait in traits:
+        print(f"Training trait encoder for {trait}", flush=True)
+        vectors[trait], selections[trait] = fit_trait(
+            df,
+            fold,
+            trait,
+            args.dataset,
+            args.backbone,
+            tokenizer,
+            args.max_length,
+            cfg,
+            args.device,
+            cfg["encoder_seed"],
+            root / f"{trait}.pt",
+        )
+    write_json(root / "encoders.json", selections)
+    return vectors

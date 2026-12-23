@@ -4,7 +4,12 @@ Joonyoung Jo, Sangwoo Han, Ingyu Lee, and Byung-Won On
 
 **mrES** (multi-layered representation-based essay scoring) predicts holistic and trait scores for essays. It fine-tunes a language model for each rubric trait, then combines the resulting embeddings within and across three dimensions of writing — expression, organization, and content.
 
-[Benchmark data](#benchmark-data) · [Trait encoders](mres/encoders.py) · [Scoring model](mres/model.py) · [Training configuration](configs/hierarchical.json)
+| Step | Code | Input | Output |
+| --- | --- | --- | --- |
+| 1. Train trait encoders | [trait_encoders/](trait_encoders/training.py) | Essay text and trait labels | A classifier per trait and frozen CLS embeddings for each fold |
+| 2. Train mrES | [mres/](mres/training.py) | Frozen embeddings, the same fold assignments and score labels | A scoring model, test predictions and QWK for each target |
+
+[Training commands](#train-and-evaluate) · [Benchmark data](#benchmark-data) · [Scoring model](mres/model.py) · [Configuration](configs/hierarchical.json)
 
 ## Installation
 
@@ -40,21 +45,47 @@ python -m mres.prepare --raw data/training_set_rel3.tsv --prompt 8 --out data/p8
 
 ## Train and evaluate
 
-Use `data/p1.csv` through `data/p8.csv` for the individual ASAP prompts or `data/aihub.csv` for AIHUB. The following commands validate P3, save its five folds, and train the full model for the holistic score and each trait.
+Use `data/p1.csv` through `data/p8.csv` for ASAP or `data/aihub.csv` for AIHUB. Each command writes to a new directory.
+
+### 1. Train trait encoders
 
 ```bash
-python -m mres --dataset p3 --csv data/p3.csv --check --out runs/p3-folds
-python -m mres --dataset p3 --csv data/p3.csv \
-  --manifest runs/p3-folds/splits.csv --target all --out runs/p3
+python -m trait_encoders --dataset p3 --csv data/p3.csv --out runs/p3-encoders
 ```
 
-Each fold uses approximately 60% training, 20% validation and 20% test data. The [training loop](mres/training.py) reuses frozen trait embeddings across scoring heads and selects checkpoints by validation quadratic weighted kappa (QWK). The summary in `summary.json` reports mean test QWK, its population standard deviation and the number of valid folds. AIHUB runs also report results by category.
+Each fold uses approximately 60% of the essays for training, 20% for validation and 20% for testing. The [encoder training loop](trait_encoders/training.py) fine-tunes a separate language model for each trait on the training partition. It selects checkpoints by validation quadratic weighted kappa (QWK) and saves each fold's frozen vectors in `fold-*/embeddings.pt`.
+
+For a single encoder experiment, add `--trait content`. Use the default `--trait all` to prepare every embedding required by mrES. Add `--check` to validate the CSV and write the split manifest without training.
+
+### 2. Train the mrES scorer
+
+```bash
+python -m mres --encoders runs/p3-encoders --csv data/p3.csv \
+  --target total_score --out runs/p3-holistic
+python -m mres --encoders runs/p3-encoders --csv data/p3.csv \
+  --target content --out runs/p3-content
+```
+
+Both commands reuse the same frozen embeddings. The first predicts the overall essay score. The second trains an mrES head to predict the content score. **`--trait` selects a language model to fine-tune in step 1. `--target` selects the score to predict in step 2.**
+
+Keep the original CSV, `run.json`, `splits.csv` and the fold embeddings together with the experiment records. The scorer verifies the input and fold assignments before training. It inherits the encoder run's dataset, rubric, folds and configuration. Use `--config` to change scorer settings or `--fold` to select one available fold. The scorer can run without the language model checkpoints.
+
+The [scorer training loop](mres/training.py) selects checkpoints by validation QWK. The summary in `summary.json` reports mean test QWK, its population standard deviation and the number of valid folds. AIHUB runs also report results by category.
+
+### End-to-end training
+
+To train encoders and score all targets in a single run, pass `--dataset` to mrES. This keeps the vectors in memory for the current fold.
+
+```bash
+python -m mres --dataset p3 --csv data/p3.csv --target all --out runs/p3
+```
 
 | Option | Choices |
 | --- | --- |
 | `--dataset` | `p1`–`p8` or `aihub` |
 | `--backbone` | Defaults to `roberta-base` for ASAP and `klue/roberta-base` for AIHUB. For Longformer, use `--backbone allenai/longformer-base-4096 --max-length 4096` |
-| `--target` | `total_score` (default), a trait column such as `content`, or `all` |
+| `--trait` | Encoder training only. A trait column such as `content` or `all` (default) |
+| `--target` | mrES only. `total_score` (default), a trait column such as `content`, or `all` |
 | `--stage` | `m1` uses traits, `m2` adds dimensions, `m3` adds dimension pairs, and `m4` (default) adds [contrastive loss](mres/loss.py). Use `all` to compare all four |
 | `--rubric` | `experiment` (default) or `appendix`. The [group assignments](mres/data.py) differ, including six traits versus four on P8 |
 | `--fold` | A fold number from 1 to 5 or `all` (default) |
@@ -68,15 +99,16 @@ The [English P3 example](tests/fixtures/synthetic_p3.csv) and [Korean AIHUB exam
 Run all four ablations on one fold with a small, randomly initialized RoBERTa model.
 
 ```bash
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1
 python -m mres.demo runs/example --dataset p3
-HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 python -m mres \
-  --dataset p3 --csv runs/example/p3.csv \
+python -m trait_encoders --dataset p3 --csv runs/example/p3.csv \
   --backbone runs/example/backbone --max-length 64 \
-  --config configs/smoke.json --device cpu \
-  --fold 1 --stage all --out runs/example-results
+  --config configs/smoke.json --device cpu --fold 1 --out runs/example-encoders
+python -m mres --encoders runs/example-encoders --csv runs/example/p3.csv \
+  --device cpu --stage all --out runs/example-results
 ```
 
-For the Korean example, use `--dataset aihub` in both commands and `--csv runs/example/aihub.csv` in the second. Use fresh directories for each run. The synthetic scores serve only to test the pipeline.
+For the Korean example, replace `--dataset p3` with `--dataset aihub` and use `runs/example/aihub.csv` for both CSV arguments. The synthetic scores serve only to test the pipeline.
 
 ## Tests
 
